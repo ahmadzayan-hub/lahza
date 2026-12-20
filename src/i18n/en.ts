@@ -128,7 +128,6 @@ export const en = {
 
   trust: {
     heading: "Trusted for moments that matter",
-    reviews: "4.9/5 from UAE customers",
     delivery: "Delivery to all 7 Emirates",
     secure: "Secure, VAT-compliant checkout",
     whatsapp: "WhatsApp support in Arabic & English",
@@ -138,8 +137,6 @@ export const en = {
     stat2Label: "Corporate events",
     stat3Value: "7",
     stat3Label: "Emirates covered",
-    stat4Value: "4.9★",
-    stat4Label: "Average rating",
   },
 
   home: {

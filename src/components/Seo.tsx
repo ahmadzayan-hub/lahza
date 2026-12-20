@@ -22,10 +22,13 @@ export function Seo({
   title,
   description,
   jsonLd,
+  noindex = false,
 }: {
   title: string;
   description?: string;
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Keep this route out of search results (e.g. the demo operations console). */
+  noindex?: boolean;
 }) {
   const { lang } = useI18n();
   const { pathname } = useLocation();
@@ -50,6 +53,9 @@ export function Seo({
     }
     link.setAttribute("href", url);
 
+    // robots: restore index.html's default when leaving a noindex route
+    upsertMeta("name", "robots", noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large");
+
     // per-route structured data
     const existing = document.getElementById("route-jsonld");
     if (existing) existing.remove();
@@ -60,7 +66,7 @@ export function Seo({
       script.textContent = JSON.stringify(jsonLd);
       document.head.appendChild(script);
     }
-  }, [title, description, jsonLd, lang, pathname]);
+  }, [title, description, jsonLd, noindex, lang, pathname]);
 
   return null;
 }

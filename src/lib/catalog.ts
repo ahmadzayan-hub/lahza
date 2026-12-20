@@ -65,7 +65,7 @@ export const EVENT_PACKAGES: EventPackage[] = [
     price: 2500,
     cups: 150,
     includes: [
-      { en: "4 hours · 1 barista", ar: "٤ ساعات · باريستا واحد" },
+      { en: "4 hours · 1 barista", ar: "4 ساعات · باريستا واحد" },
       { en: "Live selfie-coffee printing", ar: "طباعة قهوة سيلفي مباشرة" },
       { en: "Branded cups & sleeves", ar: "أكواب وأغلفة بهويتكم" },
     ],
@@ -77,7 +77,7 @@ export const EVENT_PACKAGES: EventPackage[] = [
     cups: 300,
     tag: "popular",
     includes: [
-      { en: "8 hours · 2 baristas", ar: "٨ ساعات · باريستا اثنان" },
+      { en: "8 hours · 2 baristas", ar: "8 ساعات · باريستا اثنان" },
       { en: "Live selfie-coffee + latte art", ar: "قهوة سيلفي مباشرة وفن لاتيه" },
       { en: "Branded cups, sleeves & backdrop", ar: "أكواب وأغلفة وخلفية بهويتكم" },
       { en: "Custom digital gallery", ar: "معرض رقمي مخصّص" },
@@ -89,7 +89,7 @@ export const EVENT_PACKAGES: EventPackage[] = [
     price: 7500,
     cups: 600,
     includes: [
-      { en: "Full-day · 3 baristas", ar: "يوم كامل · ٣ باريستا" },
+      { en: "Full-day · 3 baristas", ar: "يوم كامل · 3 باريستا" },
       { en: "Dual stations, high throughput", ar: "ركنان بسعة عالية" },
       { en: "Bespoke booth & branding", ar: "منصّة وهوية مصمّمة خصيصاً" },
       { en: "On-site brand manager", ar: "مدير علامة في الموقع" },
@@ -178,7 +178,7 @@ export const REVIEWS: Review[] = [
     rating: 5,
     text: {
       en: "300 personalised appreciation gifts, branded and invoiced with VAT. Clean process, on time, and the team felt genuinely valued.",
-      ar: "٣٠٠ هدية تقدير مخصّصة بهويتنا وبفاتورة ضريبية. عملية منظّمة وفي الوقت، والفريق شعر بتقدير حقيقي.",
+      ar: "300 هدية تقدير مخصّصة بهويتنا وبفاتورة ضريبية. عملية منظّمة وفي الوقت، والفريق شعر بتقدير حقيقي.",
     },
   },
 ];

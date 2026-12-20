@@ -14,7 +14,7 @@ export default function Contact() {
     <>
       <Seo title={t("contact.title")} description={t("contact.subtitle")} />
       <Section>
-        <SectionHeader eyebrow={t("nav.contact")} title={t("contact.title")} subtitle={t("contact.subtitle")} />
+        <SectionHeader as="h1" eyebrow={t("nav.contact")} title={t("contact.title")} subtitle={t("contact.subtitle")} />
 
         <div className="mx-auto mt-10 grid max-w-4xl gap-6 lg:grid-cols-5">
           {/* Contact channels */}

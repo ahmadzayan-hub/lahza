@@ -7,7 +7,7 @@ import { useI18n } from "@/i18n/I18nContext";
 import { ProductPreview, type Surface } from "@/components/ProductPreview";
 import { EMIRATES } from "@/lib/brand";
 import { GIFT_PACKAGES, SAMPLE_PHOTOS } from "@/lib/catalog";
-import { formatAed } from "@/lib/format";
+import { formatAed, formatDate } from "@/lib/format";
 import { loadImage, assessQuality } from "@/lib/imageQuality";
 import { aiImageCleanup, aiAutoCrop, arabicNameAssist, generateGiftMessage, type Tone } from "@/lib/ai";
 import { BRAND } from "@/lib/brand";
@@ -440,7 +440,7 @@ export function ReviewStep({ draft, update, onEditDesign }: StepProps & { onEdit
           {draft.message && <Row label={t("customize.review.giftMessage")} value={draft.message} />}
           <Row
             label={t("customize.review.deliverTo")}
-            value={`${draft.deliverName || "-"} · ${emirate ? pick({ en: emirate.en, ar: emirate.ar }) : ""} · ${draft.date || "-"}`}
+            value={`${draft.deliverName || "-"} · ${emirate ? pick({ en: emirate.en, ar: emirate.ar }) : ""} · ${draft.date ? formatDate(draft.date, lang) : "-"}`}
           />
           <div className="my-3 border-t border-coffee-100" />
           <Row label={t("customize.review.subtotal")} value={formatAed(subtotal, lang)} />

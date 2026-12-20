@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, CheckCircle2, PartyPopper, MessageCircle } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
@@ -35,6 +35,17 @@ export default function Customize() {
   const { t, isRtl, lang } = useI18n();
   const [searchParams] = useSearchParams();
   const [step, setStep] = useState(0);
+  // On a phone the Continue button sits far below the top of the next step, so
+  // bring the stepper back into view whenever the step changes (not on first load).
+  const stepperRef = useRef<HTMLDivElement>(null);
+  const firstStepRender = useRef(true);
+  useEffect(() => {
+    if (firstStepRender.current) {
+      firstStepRender.current = false;
+      return;
+    }
+    stepperRef.current?.scrollIntoView({ block: "start" });
+  }, [step]);
   const [draft, setDraft] = useState<OrderDraft>(() => {
     const d = loadDraft();
     // Coming from the Gift Finder with a recommended package? Pre-select it.
@@ -182,7 +193,7 @@ export default function Customize() {
         </Link>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-coffee-100/70 bg-white/60 p-4">
+      <div ref={stepperRef} className="mt-6 scroll-mt-24 rounded-2xl border border-coffee-100/70 bg-white/60 p-4">
         <Stepper steps={stepLabels} current={step} />
       </div>
 

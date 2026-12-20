@@ -64,10 +64,6 @@ export default function Home() {
               <div className="rounded-[2rem] border border-coffee-100 bg-cream-50 p-4 shadow-card">
                 <ProductPreview image={null} surface="cup" placeholderImage={SAMPLE_PHOTOS[0]} sample />
               </div>
-              <div className="absolute -start-3 top-20 rounded-2xl border border-coffee-100 bg-cream-50 px-3 py-2 shadow-soft">
-                <div className="text-sm leading-none text-gold-500">★★★★★</div>
-                <p className="mt-1 text-[11px] font-medium text-coffee-500">{t("trust.reviews")}</p>
-              </div>
               <div className="absolute -end-3 bottom-10 rounded-2xl bg-coffee-700 px-3.5 py-2 text-cream-50 shadow-card">
                 <p className="text-xs font-semibold">{t("hero.trustDelivery")}</p>
               </div>
@@ -150,7 +146,7 @@ export default function Home() {
 
       {/* ---------------- Reviews ---------------- */}
       <Section>
-        <SectionHeader eyebrow={t("trust.reviews")} title={t("home.reviewsHeading")} />
+        <SectionHeader title={t("home.reviewsHeading")} />
         <div className="mt-10">
           <Reviews />
         </div>

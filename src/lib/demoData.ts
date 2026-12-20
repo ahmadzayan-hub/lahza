@@ -40,7 +40,7 @@ export interface DemoLead {
 
 export const DEMO_LEADS: DemoLead[] = [
   { name: "Sara (Instagram)", channel: { en: "Instagram", ar: "إنستغرام" }, interest: { en: "Anniversary gift box", ar: "علبة هدية ذكرى" }, temp: "hot", ageHours: 1 },
-  { name: "Mall of Emirates HR", channel: { en: "WhatsApp", ar: "واتساب" }, interest: { en: "Staff appreciation 120 pax", ar: "تقدير موظفين ١٢٠" }, temp: "hot", ageHours: 3 },
+  { name: "Mall of Emirates HR", channel: { en: "WhatsApp", ar: "واتساب" }, interest: { en: "Staff appreciation 120 pax", ar: "تقدير موظفين 120" }, temp: "hot", ageHours: 3 },
   { name: "Ahmed (Web)", channel: { en: "Website", ar: "الموقع" }, interest: { en: "Wedding coffee station", ar: "ركن قهوة عرس" }, temp: "warm", ageHours: 9 },
   { name: "Reem (TikTok)", channel: { en: "TikTok", ar: "تيك توك" }, interest: { en: "Graduation gift", ar: "هدية تخرّج" }, temp: "warm", ageHours: 14 },
   { name: "Fatima (Referral)", channel: { en: "Referral", ar: "توصية" }, interest: { en: "Newborn keepsake", ar: "تذكار مولود" }, temp: "cold", ageHours: 40 },

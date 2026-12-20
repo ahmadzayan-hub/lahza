@@ -14,7 +14,7 @@ export default function Delivery() {
     <>
       <Seo title={t("deliveryPage.title")} description={t("deliveryPage.subtitle")} />
       <Section>
-        <SectionHeader eyebrow={t("nav.delivery")} title={t("deliveryPage.title")} subtitle={t("deliveryPage.subtitle")} />
+        <SectionHeader as="h1" eyebrow={t("nav.delivery")} title={t("deliveryPage.title")} subtitle={t("deliveryPage.subtitle")} />
 
         <div className="mx-auto mt-10 max-w-3xl overflow-hidden rounded-2xl border border-coffee-100/70 bg-white shadow-soft">
           <table className="w-full text-sm">
