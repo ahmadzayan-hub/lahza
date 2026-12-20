@@ -277,6 +277,8 @@ export const en = {
       successSub: "Order {ref} is ready. We've opened WhatsApp with your details, so send the message and our studio will confirm and share a design proof.",
       linkSentTitle: "Almost there, send your order",
       linkSentSub: "We've opened WhatsApp with order {ref} and a payment-link request. Send it and we'll reply shortly.",
+      photoReceived: "Your photo and order details reached our studio. No need to attach the photo on WhatsApp.",
+      photoSending: "Sending your photo to our studio…",
       photoReminder: "Important: attach your photo in the same WhatsApp chat after sending the order, so we can print it.",
       newOrder: "Design another gift",
     },
