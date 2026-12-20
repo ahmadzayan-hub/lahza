@@ -14,6 +14,7 @@ export type FunnelEvent =
   | "customize_step" // { step }
   | "photo_checked" // { verdict, issues }
   | "order_submitted" // { mode, package, emirate }
+  | "order_synced" // { ok }: order + photo recorded in the back office
   | "giftfinder_start"
   | "giftfinder_result"; // { package }
 

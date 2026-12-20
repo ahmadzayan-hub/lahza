@@ -10,12 +10,14 @@ import { waLink } from "@/lib/whatsapp";
 import { track } from "@/lib/analytics";
 import { GIFT_PACKAGES } from "@/lib/catalog";
 import { buildOrderMessage } from "./customize/orderMessage";
+import { buildOrderPayload, submitOrder } from "./customize/submitOrder";
 import { INITIAL_DRAFT, STEP_KEYS, type OrderDraft } from "./customize/types";
 import {
   UploadStep, PreviewStep, MessageStep, PackageStep, DeliveryStep, ReviewStep, PaymentStep,
 } from "./customize/steps";
 
-type Result = { ref: string; mode: "now" | "link" } | null;
+// sync: whether the order + photo reached the back office (sheet + Drive).
+type Result = { ref: string; mode: "now" | "link"; sync: "sending" | "ok" | "failed" } | null;
 
 // Ephemeral draft persistence: keeps the in-progress design across an accidental
 // refresh so the customer never re-does their work. sessionStorage is per-tab
@@ -144,7 +146,12 @@ export default function Customize() {
     } catch {
       /* fallback button on the success screen */
     }
-    setResult({ ref, mode });
+    setResult({ ref, mode, sync: "sending" });
+    // Record the order and photo in the back office in parallel with WhatsApp.
+    void submitOrder(buildOrderPayload(draft, ref, lang, mode)).then((ok) => {
+      track("order_synced", { ok });
+      setResult((r) => (r && r.ref === ref ? { ...r, sync: ok ? "ok" : "failed" } : r));
+    });
   }
 
   function reset() {
@@ -170,9 +177,17 @@ export default function Customize() {
           <p className="mt-3 text-sm text-coffee-600">
             {isNow ? t("customize.pay.successSub", { ref: result.ref }) : t("customize.pay.linkSentSub", { ref: result.ref })}
           </p>
-          <p className="mt-4 rounded-xl border border-gold-500/40 bg-gold-500/10 px-4 py-3 text-sm font-medium text-coffee-800">
-            {t("customize.pay.photoReminder")}
-          </p>
+          {result.sync === "ok" ? (
+            <p className="mt-4 rounded-xl border border-green-600/30 bg-green-50 px-4 py-3 text-sm font-medium text-green-800" role="status">
+              {t("customize.pay.photoReceived")}
+            </p>
+          ) : result.sync === "failed" ? (
+            <p className="mt-4 rounded-xl border border-gold-500/40 bg-gold-500/10 px-4 py-3 text-sm font-medium text-coffee-800" role="status">
+              {t("customize.pay.photoReminder")}
+            </p>
+          ) : (
+            <p className="mt-4 text-sm text-coffee-500" role="status">{t("customize.pay.photoSending")}</p>
+          )}
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <a
               className="btn btn-primary"
