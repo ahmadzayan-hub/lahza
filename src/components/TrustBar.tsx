@@ -1,10 +1,10 @@
-import { Star, Truck, ShieldCheck, MessageCircle } from "lucide-react";
+import { Coffee, Truck, ShieldCheck, MessageCircle } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
 
 export function TrustBar() {
   const { t } = useI18n();
   const items = [
-    { Icon: Star, key: "trust.reviews" },
+    { Icon: Coffee, key: "hero.trustMade" },
     { Icon: Truck, key: "trust.delivery" },
     { Icon: ShieldCheck, key: "trust.secure" },
     { Icon: MessageCircle, key: "trust.whatsapp" },
@@ -26,12 +26,12 @@ export function TrustBar() {
 
 export function StatStrip() {
   const { t } = useI18n();
-  const stats = [1, 2, 3, 4].map((n) => ({
+  const stats = [1, 2, 3].map((n) => ({
     value: t(`trust.stat${n}Value`),
     label: t(`trust.stat${n}Label`),
   }));
   return (
-    <div className="grid grid-cols-2 gap-6 sm:grid-cols-4">
+    <div className="grid grid-cols-3 gap-6">
       {stats.map((s) => (
         <div key={s.label} className="text-center">
           <div className="font-serif text-3xl font-bold text-gold-500 sm:text-4xl">{s.value}</div>

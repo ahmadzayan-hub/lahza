@@ -44,7 +44,7 @@ export default function HowItWorks() {
     <>
       <Seo title={t("howItWorks.title")} description={t("howItWorks.subtitle")} />
       <Section>
-        <SectionHeader eyebrow={t("nav.howItWorks")} title={t("howItWorks.title")} subtitle={t("howItWorks.subtitle")} />
+        <SectionHeader as="h1" eyebrow={t("nav.howItWorks")} title={t("howItWorks.title")} subtitle={t("howItWorks.subtitle")} />
         <h3 className="mt-12 font-serif text-xl font-bold text-coffee-900">{t("howItWorks.personalHeading")}</h3>
         <div className="mt-6"><Steps steps={PERSONAL} /></div>
         <h3 className="mt-14 font-serif text-xl font-bold text-coffee-900">{t("howItWorks.corporateHeading")}</h3>

@@ -79,6 +79,7 @@ export default function GiftFinder() {
       <Seo title={t("wizard.heading")} description={t("wizard.sub")} />
 
       <SectionHeader
+        as="h1"
         eyebrow={t("wizard.badge")}
         title={t("wizard.heading")}
         subtitle={t("wizard.sub")}

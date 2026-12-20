@@ -23,7 +23,7 @@ export default function Gallery() {
     <>
       <Seo title={t("gallery.title")} description={t("gallery.subtitle")} />
       <Section>
-        <SectionHeader eyebrow={t("nav.gallery")} title={t("gallery.title")} subtitle={t("gallery.subtitle")} />
+        <SectionHeader as="h1" eyebrow={t("nav.gallery")} title={t("gallery.title")} subtitle={t("gallery.subtitle")} />
 
         <div className="mt-8 flex flex-wrap justify-center gap-2">
           {FILTERS.map((f) => (

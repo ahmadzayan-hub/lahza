@@ -23,7 +23,7 @@ export default function Faq() {
     <>
       <Seo title={t("faq.title")} description={t("faq.subtitle")} jsonLd={faqJsonLd} />
       <Section>
-        <SectionHeader eyebrow={t("nav.faq")} title={t("faq.title")} subtitle={t("faq.subtitle")} />
+        <SectionHeader as="h1" eyebrow={t("nav.faq")} title={t("faq.title")} subtitle={t("faq.subtitle")} />
 
         <div className="mx-auto mt-10 max-w-3xl space-y-3">
           {items.map((item, i) => {

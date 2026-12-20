@@ -43,7 +43,7 @@ export default function Admin() {
 
   return (
     <div className="min-h-dvh bg-cream">
-      <Seo title={t("admin.title")} />
+      <Seo title={t("admin.title")} noindex />
 
       {/* Console top bar */}
       <header className="sticky top-0 z-30 border-b border-coffee-100 bg-white/90 backdrop-blur">

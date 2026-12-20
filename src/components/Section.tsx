@@ -5,16 +5,19 @@ export function SectionHeader({
   title,
   subtitle,
   center = true,
+  as: Heading = "h2",
 }: {
   eyebrow?: string;
   title: string;
   subtitle?: string;
   center?: boolean;
+  /** Use "h1" when this is the page's main heading. */
+  as?: "h1" | "h2";
 }) {
   return (
     <div className={`${center ? "mx-auto max-w-2xl text-center" : "max-w-2xl"}`}>
       {eyebrow && <p className="eyebrow mb-2">{eyebrow}</p>}
-      <h2 className="font-serif text-3xl font-bold sm:text-4xl">{title}</h2>
+      <Heading className="font-serif text-3xl font-bold sm:text-4xl">{title}</Heading>
       {subtitle && <p className="mt-3 text-coffee-600">{subtitle}</p>}
     </div>
   );

@@ -77,7 +77,7 @@ export default function Corporate() {
 
       {/* Intro */}
       <Section>
-        <SectionHeader eyebrow={t("nav.corporate")} title={t("corporate.title")} subtitle={t("corporate.subtitle")} />
+        <SectionHeader as="h1" eyebrow={t("nav.corporate")} title={t("corporate.title")} subtitle={t("corporate.subtitle")} />
 
         {/* Use cases */}
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">

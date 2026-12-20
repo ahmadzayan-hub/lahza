@@ -34,7 +34,7 @@ export default function Pricing() {
     <>
       <Seo title={t("pricing.title")} description={t("pricing.subtitle")} jsonLd={pricingJsonLd} />
       <Section>
-        <SectionHeader eyebrow={t("nav.pricing")} title={t("pricing.title")} subtitle={t("pricing.subtitle")} />
+        <SectionHeader as="h1" eyebrow={t("nav.pricing")} title={t("pricing.title")} subtitle={t("pricing.subtitle")} />
 
         {/* Gift packages */}
         <h3 className="mt-12 font-serif text-2xl font-bold text-coffee-900">{t("pricing.giftsHeading")}</h3>
