@@ -1,5 +1,5 @@
 import type { EmirateId } from "@/lib/brand";
-import type { ImageAssessment } from "@/lib/imageQuality";
+import type { PhotoCheck } from "@/lib/imageCheck";
 import type { Surface } from "@/components/ProductPreview";
 
 export type Slot = "morning" | "afternoon" | "evening";
@@ -7,7 +7,7 @@ export type Slot = "morning" | "afternoon" | "evening";
 export interface OrderDraft {
   imageOriginal: string | null;
   imageProcessed: string | null;
-  assessment: ImageAssessment | null;
+  assessment: PhotoCheck | null;
   moderationBlocked: boolean;
   consent: boolean;
   surfaceView: Surface;

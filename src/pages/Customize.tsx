@@ -7,6 +7,7 @@ import { Stepper } from "@/components/Stepper";
 import { moderateImage } from "@/lib/ai";
 import { makeRef } from "@/lib/id";
 import { waLink } from "@/lib/whatsapp";
+import { track } from "@/lib/analytics";
 import { GIFT_PACKAGES } from "@/lib/catalog";
 import { buildOrderMessage } from "./customize/orderMessage";
 import { INITIAL_DRAFT, STEP_KEYS, type OrderDraft } from "./customize/types";
@@ -38,6 +39,11 @@ export default function Customize() {
   // On a phone the Continue button sits far below the top of the next step, so
   // bring the stepper back into view whenever the step changes (not on first load).
   const stepperRef = useRef<HTMLDivElement>(null);
+
+  // Funnel: one event per step reached, so drop-off between steps is measurable.
+  useEffect(() => {
+    track("customize_step", { step: STEP_KEYS[step] });
+  }, [step]);
   const firstStepRender = useRef(true);
   useEffect(() => {
     if (firstStepRender.current) {
@@ -81,6 +87,7 @@ export default function Customize() {
   function validate(current: number): string | null {
     switch (current) {
       case 0:
+        if (draft.assessment?.verdict === "bad") return t("customize.validation.photoUnusable");
         if (!draft.imageProcessed) return t("customize.validation.photoRequired");
         if (!draft.consent) return t("customize.validation.consentRequired");
         return null;
@@ -131,6 +138,7 @@ export default function Customize() {
   // blocked, so a completed order is never silently lost.
   function pay(mode: "now" | "link") {
     const ref = makeRef("LHZ");
+    track("order_submitted", { mode, package: draft.packageId, emirate: draft.emirate });
     try {
       window.open(waLink(buildOrderMessage(draft, ref, lang, mode)), "_blank", "noopener,noreferrer");
     } catch {
@@ -161,6 +169,9 @@ export default function Customize() {
           </h1>
           <p className="mt-3 text-sm text-coffee-600">
             {isNow ? t("customize.pay.successSub", { ref: result.ref }) : t("customize.pay.linkSentSub", { ref: result.ref })}
+          </p>
+          <p className="mt-4 rounded-xl border border-gold-500/40 bg-gold-500/10 px-4 py-3 text-sm font-medium text-coffee-800">
+            {t("customize.pay.photoReminder")}
           </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <a

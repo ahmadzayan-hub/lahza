@@ -27,6 +27,8 @@ const L = {
     payLink: "Payment: please send me a payment link.",
     doorNote: "Leave at the door if no answer.",
     photo: "I'll attach my chosen photo in this chat.",
+    check: "Photo check",
+    verdicts: { good: "passed", warn: "passed with notes", bad: "failed" },
     slots: { morning: "Morning", afternoon: "Afternoon", evening: "Evening" },
   },
   ar: {
@@ -46,9 +48,21 @@ const L = {
     payLink: "الدفع: من فضلك أرسل لي رابط دفع.",
     doorNote: "اتركوا الطلب عند الباب لو مافي رد.",
     photo: "سأرفق الصورة المختارة في هذه المحادثة.",
+    check: "فحص الصورة",
+    verdicts: { good: "ناجح", warn: "ناجح مع ملاحظات", bad: "مرفوض" },
     slots: { morning: "صباحًا", afternoon: "ظهرًا", evening: "مساءً" },
   },
 } as const;
+
+// Gives the person who reviews the photo the automatic result up front:
+// verdict, pixel size and issue codes (codes stay in English so they are
+// unambiguous for staff and for any future automation reading the chat).
+function photoCheckLine(draft: OrderDraft, x: (typeof L)[keyof typeof L]): string | null {
+  const c = draft.assessment;
+  if (!c) return null;
+  const parts = [x.verdicts[c.verdict], c.width ? `${c.width}×${c.height}px` : null, c.issues.length ? c.issues.join(", ") : null];
+  return `🔎 ${x.check}: ${parts.filter(Boolean).join(" · ")}`;
+}
 
 export function buildOrderMessage(
   draft: OrderDraft,
@@ -82,6 +96,7 @@ export function buildOrderMessage(
     "",
     mode === "link" ? x.payLink : x.payCod,
     `📎 ${x.photo}`,
+    photoCheckLine(draft, x),
   ];
 
   return lines.filter((l) => l !== null).join("\n");
