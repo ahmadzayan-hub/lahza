@@ -1,4 +1,4 @@
-import { validateOrderPayload } from "../src/lib/orderPayload";
+import { validateOrderPayload } from "../src/lib/orderPayload.js"; // explicit .js: the deployed function runs as Node ESM
 
 /**
  * POST /api/order
@@ -64,4 +64,8 @@ export async function POST(request: Request): Promise<Response> {
   } catch {
     return json(504, { ok: false, error: "sheet_timeout" });
   }
+}
+
+export function GET(): Response {
+  return json(405, { ok: false, error: "method_not_allowed" });
 }
