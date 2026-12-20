@@ -162,6 +162,9 @@ export default function Customize() {
           <p className="mt-3 text-sm text-coffee-600">
             {isNow ? t("customize.pay.successSub", { ref: result.ref }) : t("customize.pay.linkSentSub", { ref: result.ref })}
           </p>
+          <p className="mt-4 rounded-xl border border-gold-500/40 bg-gold-500/10 px-4 py-3 text-sm font-medium text-coffee-800">
+            {t("customize.pay.photoReminder")}
+          </p>
           <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
             <a
               className="btn btn-primary"
