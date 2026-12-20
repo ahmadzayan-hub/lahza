@@ -8,7 +8,9 @@ import { ProductPreview, type Surface } from "@/components/ProductPreview";
 import { EMIRATES } from "@/lib/brand";
 import { GIFT_PACKAGES, SAMPLE_PHOTOS } from "@/lib/catalog";
 import { formatAed, formatDate } from "@/lib/format";
-import { loadImage, assessQuality } from "@/lib/imageQuality";
+import { loadImage } from "@/lib/imageQuality";
+import { checkFile, checkImage, failedCheck } from "@/lib/imageCheck";
+import { track } from "@/lib/analytics";
 import { aiImageCleanup, aiAutoCrop, arabicNameAssist, generateGiftMessage, type Tone } from "@/lib/ai";
 import { BRAND } from "@/lib/brand";
 import type { OrderDraft, Slot } from "./types";
@@ -27,20 +29,40 @@ export function UploadStep({ draft, update }: StepProps) {
   const [busy, setBusy] = useState(false);
   const [imgEl, setImgEl] = useState<HTMLImageElement | null>(null);
 
+  // A rejected photo clears the previous one, so a "bad" file can never ride
+  // through on an earlier good upload.
+  function reject(issues: Parameters<typeof failedCheck>[0]) {
+    const check = failedCheck(issues);
+    setImgEl(null);
+    update({ imageOriginal: null, imageProcessed: null, assessment: check, moderationBlocked: false });
+    track("photo_checked", { verdict: check.verdict, issues: check.issues.join(",") });
+  }
+
   async function handleFile(file: File) {
+    const fileIssues = checkFile(file);
+    if (fileIssues.length) return reject(fileIssues);
     setBusy(true);
     const url = URL.createObjectURL(file);
     try {
       const img = await loadImage(url);
+      const check = checkImage(img);
+      track("photo_checked", { verdict: check.verdict, issues: check.issues.join(",") });
+      if (check.verdict === "bad") {
+        URL.revokeObjectURL(url);
+        setImgEl(null);
+        update({ imageOriginal: null, imageProcessed: null, assessment: check, moderationBlocked: false });
+        return;
+      }
       setImgEl(img);
-      const assessment = assessQuality(img);
-      const processed = aiAutoCrop(img); // default: auto-crop to the print square
       update({
         imageOriginal: url,
-        imageProcessed: processed,
-        assessment,
+        imageProcessed: aiAutoCrop(img), // default: auto-crop to the print square
+        assessment: check,
         moderationBlocked: false,
       });
+    } catch {
+      URL.revokeObjectURL(url);
+      reject(["unreadable"]);
     } finally {
       setBusy(false);
     }
@@ -73,6 +95,7 @@ export function UploadStep({ draft, update }: StepProps) {
           aria-label={t("customize.upload.heading")}
           onChange={(e) => {
             const f = e.target.files?.[0];
+            e.target.value = ""; // allow re-selecting the same file after a fix
             if (f) void handleFile(f);
           }}
         />
@@ -96,10 +119,17 @@ export function UploadStep({ draft, update }: StepProps) {
             {verdict === "good" ? <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" /> : verdict === "warn" ? <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" /> : <XCircle className="mt-0.5 h-4 w-4 shrink-0" />}
             <span>
               {t(`customize.upload.quality${verdict === "good" ? "Good" : verdict === "warn" ? "Warn" : "Bad"}`)}
-              {draft.assessment && (
+              {draft.assessment && draft.assessment.width > 0 && (
                 <span className="ms-1 opacity-70">
                   ({draft.assessment.width}×{draft.assessment.height}px)
                 </span>
+              )}
+              {draft.assessment && draft.assessment.issues.length > 0 && (
+                <ul className="mt-1.5 list-disc space-y-0.5 ps-4">
+                  {draft.assessment.issues.map((code) => (
+                    <li key={code}>{t(`customize.upload.issues.${code}`)}</li>
+                  ))}
+                </ul>
               )}
             </span>
           </div>

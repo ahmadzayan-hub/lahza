@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import { track } from "@/lib/analytics";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Check, RotateCcw, Sparkles, Star } from "lucide-react";
 import { useI18n } from "@/i18n/I18nContext";
@@ -52,18 +53,22 @@ export default function GiftFinder() {
 
   function choosePath(path: WizardPath) {
     setAnswers({ ...INITIAL_WIZARD_ANSWERS, path });
+    track("giftfinder_start", { path });
     setStep(1);
   }
   function chooseMood(mood: Mood) {
     setAnswers((a) => ({ ...a, mood }));
+    track("giftfinder_result", { mood });
     setStep(2);
   }
   function chooseEvent(eventPackageId: string) {
     setAnswers((a) => ({ ...a, eventPackageId }));
+    track("giftfinder_result", { eventPackageId });
     setStep(2);
   }
   function chooseBulk(bulkTierIndex: number) {
     setAnswers((a) => ({ ...a, bulkTierIndex }));
+    track("giftfinder_result", { bulkTierIndex });
     setStep(2);
   }
   function back() {
